@@ -1,0 +1,230 @@
+.dashboard {
+  min-height: 100%;
+}
+
+.header {
+  margin-bottom: 28px;
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: var(--font-size-base);
+  color: var(--text2);
+}
+
+/* Gradient Tiles */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.statCard {
+  background: linear-gradient(135deg, #0D2B5E 0%, #1E40AF 100%);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 12px rgba(13, 43, 94, 0.15);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.statCard:nth-child(1) {
+  background: var(--tile-grad1);
+}
+
+.statCard:nth-child(2) {
+  background: var(--tile-grad2);
+}
+
+.statCard:nth-child(3) {
+  background: var(--tile-grad3);
+}
+
+.statCard:nth-child(4) {
+  background: var(--tile-grad4);
+}
+
+.statCard:nth-child(5) {
+  background: var(--tile-grad5);
+}
+
+.statCard:nth-child(6) {
+  background: var(--tile-grad6);
+}
+
+.statLabel {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+  color: var(--white);
+}
+
+.statSubtext {
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.gridFull {
+  grid-column: 1 / -1;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(13, 43, 94, 0.07);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cardHeader {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cardTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--navy);
+}
+
+.cardDescription {
+  font-size: var(--font-size-sm);
+  color: var(--text2);
+  margin-top: 4px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* List Styles */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: #F8FAFC;
+  transition: var(--transition);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.listItem:hover {
+  background: #F0F7FF;
+  border-color: var(--teal);
+}
+
+.listItemIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: var(--font-size-base);
+  flex-shrink: 0;
+}
+
+.listItemContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.listItemTitle {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  color: var(--navy);
+}
+
+.listItemSubtitle {
+  font-size: var(--font-size-sm);
+  color: var(--text2);
+  margin-top: 2px;
+}
+
+/* Empty State */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+
+.emptyTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.emptyDescription {
+  font-size: var(--font-size-base);
+  color: var(--text2);
+  max-width: 400px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gridFull {
+    grid-column: 1;
+  }
+}

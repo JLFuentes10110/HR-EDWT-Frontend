@@ -1,87 +1,119 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-lg);
+  gap: 24px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
+  gap: 5px;
 }
 
 .field label {
   display: block;
-  font-weight: 600;
-  margin-bottom: var(--spacing-sm);
-  color: var(--color-gray-700);
+  font-weight: var(--font-weight-bold);
+  color: var(--text2);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
 }
 
 .emailInput {
   display: flex;
-  gap: var(--spacing-sm);
+  gap: 8px;
 }
 
 .emailInput input {
   flex: 1;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border: 1px solid var(--color-gray-300);
-  border-radius: var(--radius-md);
+  padding: 9px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+  background: #F8FAFC;
+  outline: none;
+}
+
+.emailInput input:focus {
+  border-color: var(--teal);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(0, 168, 198, 0.10);
 }
 
 .field textarea {
   width: 100%;
-  padding: var(--spacing-md);
-  border: 1px solid var(--color-gray-300);
-  border-radius: var(--radius-md);
-  font-family: var(--font-family);
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
   resize: vertical;
+  min-height: 80px;
+  background: #F8FAFC;
+  outline: none;
+  color: var(--navy);
+}
+
+.field textarea:focus {
+  border-color: var(--teal);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(0, 168, 198, 0.10);
 }
 
 .recipients {
-  padding: var(--spacing-md);
-  background-color: var(--color-gray-50);
-  border-radius: var(--radius-md);
+  padding: 14px;
+  background-color: #F8FAFC;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
 }
 
 .label {
-  font-weight: 600;
+  font-weight: var(--font-weight-bold);
   font-size: var(--font-size-sm);
-  margin-bottom: var(--spacing-sm);
+  color: var(--text2);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .recipientList {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-sm);
+  gap: 8px;
 }
 
 .recipientTag {
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
-  background-color: var(--color-secondary);
-  color: var(--color-white);
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-full);
+  gap: 6px;
+  background: var(--teal-grad);
+  color: var(--white);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
   font-size: var(--font-size-sm);
 }
 
 .recipientTag button {
   background: none;
   border: none;
-  color: var(--color-white);
+  color: var(--white);
   cursor: pointer;
-  font-size: var(--font-size-lg);
+  font-size: 16px;
   padding: 0;
   width: auto;
   height: auto;
+  opacity: 0.8;
+  transition: var(--transition);
+}
+
+.recipientTag button:hover {
+  opacity: 1;
 }
 
 .actions {
   display: flex;
-  gap: var(--spacing-md);
+  gap: 12px;
   justify-content: flex-end;
-  margin-top: var(--spacing-lg);
-  border-top: 1px solid var(--color-gray-200);
-  padding-top: var(--spacing-lg);
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
 }

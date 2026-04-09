@@ -1,115 +1,164 @@
 .topnav {
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  padding: var(--spacing-md) 0;
-  box-shadow: var(--shadow-md);
+  background: var(--navy);
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  box-shadow: 0 2px 12px rgba(13, 43, 94, 0.15);
   position: sticky;
   top: 0;
-  z-index: var(--z-sticky);
+  z-index: var(--z-nav);
 }
 
 .container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-lg);
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  width: 100%;
 }
 
 .logo {
-  font-size: var(--font-size-2xl);
-  font-weight: 700;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: var(--font-weight-bold);
+  font-size: 15px;
+  color: var(--white);
+}
+
+.logoBox {
+  width: 28px;
+  height: 28px;
+  background: var(--teal);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.logoBox svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--white);
 }
 
 .logoText {
   letter-spacing: 0.5px;
+  color: var(--white);
 }
 
 .links {
   display: flex;
-  gap: var(--spacing-xl);
+  gap: 12px;
   flex: 1;
-  margin-left: var(--spacing-3xl);
+  margin-left: 0;
+  align-items: center;
+  margin-left: 32px;
 }
 
 .homeLink {
-  color: var(--color-white);
-  font-weight: 500;
-  transition: opacity var(--transition-fast);
+  color: var(--white);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  transition: var(--transition);
+  padding: 8px 20px;
+  border-radius: 6px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .homeLink:hover {
-  opacity: 0.8;
+  background: rgba(0, 168, 198, 0.2);
+  color: var(--teal);
 }
 
 .profile {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
 }
 
 .profileButton {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: 8px;
   cursor: pointer;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-md);
-  transition: background-color var(--transition-fast);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .profileButton:hover {
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: rgba(0, 168, 198, 0.15);
+  color: var(--white);
+}
+
+.profileButton svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
 }
 
 .avatar {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--teal);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-base);
+  color: var(--white);
+  flex-shrink: 0;
 }
 
 .name {
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  color: var(--white);
 }
 
 .dropdown {
   position: absolute;
   top: 100%;
   right: 0;
-  background-color: var(--color-white);
-  color: var(--color-gray-900);
+  background-color: var(--white);
+  color: var(--text);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
-  z-index: var(--z-dropdown);
-  margin-top: var(--spacing-sm);
-  min-width: 150px;
+  z-index: var(--z-modal);
+  margin-top: 8px;
+  min-width: 200px;
   overflow: hidden;
+  border: 1px solid var(--border);
 }
 
 .dropdownItem {
   display: block;
   width: 100%;
-  padding: var(--spacing-md) var(--spacing-lg);
+  padding: 10px 16px;
   text-align: left;
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--color-gray-700);
-  font-weight: 500;
-  transition: background-color var(--transition-fast);
+  font-size: var(--font-size-sm);
+  color: var(--text);
+  transition: var(--transition);
+  font-family: var(--font-ui);
 }
 
 .dropdownItem:hover {
-  background-color: var(--color-gray-100);
-  color: var(--color-primary);
-}
-
-.dropdownItem:first-child {
-  border-bottom: 1px solid var(--color-gray-200);
+  background-color: #F8FAFC;
+  color: var(--teal);
 }

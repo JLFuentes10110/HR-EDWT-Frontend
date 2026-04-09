@@ -1,0 +1,98 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: capitalize;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.badgeApproved {
+  background: var(--success-light);
+  color: var(--success-dark);
+}
+
+.badgeRejected {
+  background: var(--danger-light);
+  color: var(--danger-dark);
+}
+
+.badgeWaiting {
+  background: var(--warning-light);
+  color: var(--warning-dark);
+}
+
+.badgeSubmitted {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.badgeResubmitted {
+  background: #EDE9FE;
+  color: #5B21B6;
+}
+
+.badgeComplete {
+  background: #CCFBF1;
+  color: #0F766E;
+}
+
+.badgeDraft {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.badgeMinor {
+  background: var(--success-light);
+  color: var(--success-dark);
+}
+
+.badgeMajor {
+  background: var(--warning-light);
+  color: var(--warning-dark);
+}
+
+.badgeGrave {
+  background: var(--danger-light);
+  color: var(--danger-dark);
+}
+
+.badgeSuccess {
+  background: var(--success-light);
+  color: var(--success-dark);
+}
+
+.badgeDanger {
+  background: var(--danger-light);
+  color: var(--danger-dark);
+}
+
+.badgeWarning {
+  background: var(--warning-light);
+  color: var(--warning-dark);
+}
+
+.badgeInfo {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.badgePending {
+  background: var(--warning-light);
+  color: var(--warning-dark);
+}
+
+.badgeDefault {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.pillIcon {
+  margin-right: 2px;
+  width: 14px;
+  height: 14px;
+}

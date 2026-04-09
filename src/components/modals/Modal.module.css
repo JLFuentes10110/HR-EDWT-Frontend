@@ -4,8 +4,9 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(13, 43, 94, 0.4);
   z-index: calc(var(--z-modal) - 1);
+  animation: fadeIn 0.2s ease-out;
 }
 
 .modal {
@@ -13,11 +14,11 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background-color: var(--color-white);
+  background-color: var(--white);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--shadow-lg);
   z-index: var(--z-modal);
-  animation: modalEnter var(--transition-base);
+  animation: modalEnter 0.2s ease-out;
   max-height: 90vh;
   overflow-y: auto;
 }
@@ -25,32 +26,41 @@
 @keyframes modalEnter {
   from {
     opacity: 0;
-    transform: translate(-50%, -45%);
+    transform: translate(-50%, -45%) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
-.modal_sm {
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modalSm {
   width: 90%;
   max-width: 400px;
 }
 
-.modal_md {
+.modalMd {
   width: 90%;
   max-width: 600px;
 }
 
-.modal_lg {
+.modalLg {
   width: 90%;
   max-width: 800px;
 }
 
 .header {
-  padding: var(--spacing-lg);
-  border-bottom: 1px solid var(--color-gray-200);
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -58,35 +68,51 @@
 
 .header h2 {
   margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--navy);
 }
 
 .closeButton {
   background: none;
   border: none;
-  font-size: var(--font-size-3xl);
+  font-size: 24px;
   cursor: pointer;
-  color: var(--color-gray-700);
+  color: var(--text2);
   width: 40px;
   height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color var(--transition-fast);
+  transition: var(--transition);
+  padding: 0;
 }
 
 .closeButton:hover {
-  color: var(--color-primary);
+  color: var(--navy);
+  background: #F8FAFC;
+  border-radius: var(--radius-sm);
 }
 
 .body {
-  padding: var(--spacing-lg);
+  padding: 24px;
 }
 
+.footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 20px 24px;
+  border-top: var(--border-light) solid var(--border);
+  flex-wrap: wrap;
+}
+
+/* For backward compatibility */
 .actions {
   display: flex;
-  gap: var(--spacing-md);
+  gap: 8px;
   justify-content: flex-end;
-  margin-top: var(--spacing-lg);
-  border-top: 1px solid var(--color-gray-200);
-  padding-top: var(--spacing-lg);
+  margin-top: 16px;
+  border-top: var(--border-light) solid var(--border);
+  padding-top: 16px;
 }
