@@ -87,7 +87,7 @@ export function DocumentsList() {
         <div className={styles.content}>
           {activeTab === 'documents' && renderTable(documents)}
           {activeTab === 'drafts' && renderTable(drafts)}
-          {activeTab === 'trash' && <p>No items in trash</p>}
+          {activeTab === 'trash' && <p className={styles.empty}>No items in trash</p>}
         </div>
       </div>
     </MainLayout>

@@ -107,6 +107,7 @@ input, textarea, select {
 .btn-teal:hover:not(:disabled) {
   opacity: 0.9;
   box-shadow: 0 4px 14px rgba(0, 168, 198, 0.35);
+  transform: translateY(-1px);
 }
 
 .btn-navy {
@@ -123,6 +124,7 @@ input, textarea, select {
 
 .btn-navy:hover:not(:disabled) {
   background: var(--navy2);
+  transform: translateY(-1px);
 }
 
 .btn-amber {
@@ -140,6 +142,7 @@ input, textarea, select {
 
 .btn-amber:hover:not(:disabled) {
   background: #FDE68A;
+  transform: translateY(-1px);
 }
 
 .btn-ghost {
@@ -158,6 +161,7 @@ input, textarea, select {
 .btn-ghost:hover:not(:disabled) {
   border-color: var(--navy);
   color: var(--navy);
+  transform: translateY(-1px);
 }
 
 .btn-danger {
@@ -191,6 +195,11 @@ input, textarea, select {
   box-shadow: var(--shadow-card);
   border: 1px solid rgba(13, 43, 94, 0.07);
   padding: 22px;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 22px rgba(13, 43, 94, 0.14);
 }
 
 .card-h {
@@ -389,6 +398,15 @@ input, textarea, select {
 @media (max-width: 768px) {
   .g2, .g3 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

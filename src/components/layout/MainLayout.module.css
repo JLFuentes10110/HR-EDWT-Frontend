@@ -73,7 +73,7 @@
 
 .content {
   flex: 1;
-  padding: 24px 28px;
+  padding: 28px 28px 36px;
   min-width: 0;
   background: var(--bg);
   overflow-y: auto;
@@ -114,6 +114,6 @@
   }
   
   .content {
-    padding: 16px 16px;
+    padding: 18px 14px 24px;
   }
 }

@@ -56,7 +56,7 @@ export function MyProfile() {
                 <p>••••••••</p>
               </div>
               <button
-                className="btn btn-secondary"
+                className="btn-navy"
                 onClick={() => setIsEditing(!isEditing)}
               >
                 {isEditing ? 'Cancel' : 'Edit'}
@@ -102,13 +102,13 @@ export function MyProfile() {
 
               <div className={styles.actions}>
                 <button
-                  className="btn btn-secondary"
+                  className="btn-ghost"
                   onClick={() => setIsEditing(false)}
                 >
                   Cancel
                 </button>
                 <button
-                  className="btn btn-primary"
+                  className="btn-teal"
                   onClick={handleSaveChanges}
                 >
                   Save Changes

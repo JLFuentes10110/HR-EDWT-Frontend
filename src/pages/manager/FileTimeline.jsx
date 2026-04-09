@@ -78,8 +78,8 @@ export function FileTimeline() {
                   />
                 </div>
                 <div className={styles.actions}>
-                  <button className="btn btn-secondary">Cancel</button>
-                  <button className="btn btn-primary">Save</button>
+                  <button className="btn-ghost">Cancel</button>
+                  <button className="btn-teal">Save</button>
                 </div>
               </div>
             )}

@@ -11,7 +11,6 @@ export function IncidentReportFiling() {
   const [currentStep, setCurrentStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [showSaveDraftModal, setShowSaveDraftModal] = useState(false);
-  const [showLeaveModal, setShowLeaveModal] = useState(false);
   const [draftName, setDraftName] = useState('Untitled-1');
   const [uploadedFiles, setUploadedFiles] = useState([]);
   const [documentSigned, setDocumentSigned] = useState(false);
@@ -107,6 +106,12 @@ export function IncidentReportFiling() {
   const showToast = (message, type = 'success') => {
     setToast({ message, type });
     setTimeout(() => setToast(null), 3000);
+  };
+
+  const getToastClass = (type) => {
+    if (type === 'warning') return styles.toastWarning;
+    if (type === 'danger') return styles.toastDanger;
+    return styles.toastSuccess;
   };
 
   const handleSaveDraft = async () => {
@@ -352,7 +357,7 @@ export function IncidentReportFiling() {
                 className={styles.uploadButton}
                 onClick={() => document.getElementById('fileInput').click()}
               >
-                📤 Click to upload or drag files here
+                Upload or drag files here
               </button>
               <p className={styles.uploadHint}>JPG or PDF, max 5MB each</p>
             </div>
@@ -391,9 +396,13 @@ export function IncidentReportFiling() {
               className={styles.signatureBox}
               onClick={() => setDocumentSigned(!documentSigned)}
             >
-              <div className={styles.signatureIcon}>📄✍️</div>
+              <div className={styles.signatureIcon}>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 17.3V21h3.8l11-11.1-3.8-3.8L3 17.3zm17.7-10.2a1 1 0 0 0 0-1.4L18.3 3.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.8 3.8 1.8-1.8z" />
+                </svg>
+              </div>
               <div className={styles.signatureText}>
-                {documentSigned ? '✓ Document Signed' : 'Click to open and sign document'}
+                {documentSigned ? 'Document Signed' : 'Click to open and sign document'}
               </div>
             </div>
             
@@ -431,7 +440,7 @@ export function IncidentReportFiling() {
 
             {/* Toast Notification */}
             {toast && (
-              <div className={`${styles.toast} ${styles[`toast-${toast.type}`]}`}>
+              <div className={`${styles.toast} ${getToastClass(toast.type)}`}>
                 {toast.message}
               </div>
             )}
@@ -445,7 +454,7 @@ export function IncidentReportFiling() {
             <div className={styles.actions}>
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn-ghost"
                 onClick={handleBack}
                 disabled={currentStep === 0 || loading}
               >
@@ -453,7 +462,7 @@ export function IncidentReportFiling() {
               </button>
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn-amber"
                 onClick={() => setShowSaveDraftModal(true)}
                 disabled={loading}
               >
@@ -462,7 +471,7 @@ export function IncidentReportFiling() {
               {currentStep === STEPS.length - 1 ? (
                 <button
                   type="button"
-                  className="btn btn-primary"
+                  className="btn-teal"
                   onClick={handleSubmit}
                   disabled={loading}
                 >
@@ -471,7 +480,7 @@ export function IncidentReportFiling() {
               ) : (
                 <button
                   type="button"
-                  className="btn btn-primary"
+                  className="btn-teal"
                   onClick={handleNext}
                   disabled={loading}
                 >
@@ -483,7 +492,7 @@ export function IncidentReportFiling() {
 
           {/* Sidebar - Recent Files */}
           <div className={styles.sidebar}>
-            <h3>📄 Recent Files</h3>
+            <h3>Recent Files</h3>
             <div className={styles.tabs}>
               <button className={styles.tabActive}>Documents</button>
               <button>Drafts</button>
@@ -491,15 +500,15 @@ export function IncidentReportFiling() {
             <div className={styles.recentFilesList}>
               <div className={styles.recentFile}>
                 <div>Incident Report 017</div>
-                <div className={styles.recentFileMenu}>👁️ •••</div>
+                <div className={styles.recentFileMenu}>View</div>
               </div>
               <div className={styles.recentFile}>
                 <div>Incident Report 016</div>
-                <div className={styles.recentFileMenu}>👁️ •••</div>
+                <div className={styles.recentFileMenu}>View</div>
               </div>
               <div className={styles.recentFile}>
                 <div>NTE Draft 001</div>
-                <div className={styles.recentFileMenu}>👁️ •••</div>
+                <div className={styles.recentFileMenu}>View</div>
               </div>
             </div>
           </div>
@@ -524,21 +533,21 @@ export function IncidentReportFiling() {
               </div>
               <div className={styles.modalActions}>
                 <button
-                  className="btn btn-ghost"
+                  className="btn-ghost"
                   onClick={() => setShowSaveDraftModal(false)}
                   disabled={loading}
                 >
                   Cancel
                 </button>
                 <button
-                  className="btn btn-danger"
+                  className="btn-danger"
                   onClick={() => setShowSaveDraftModal(false)}
                   disabled={loading}
                 >
                   Discard
                 </button>
                 <button
-                  className="btn btn-secondary"
+                  className="btn-amber"
                   onClick={handleSaveDraft}
                   disabled={loading}
                 >

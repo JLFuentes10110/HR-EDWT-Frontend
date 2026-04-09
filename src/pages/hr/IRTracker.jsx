@@ -42,42 +42,44 @@ export function IRTracker() {
             onChange={(e) => setSearch(e.target.value)}
             className={styles.searchInput}
           />
-          <button className="btn btn-secondary">View</button>
-          <button className="btn btn-secondary">Download</button>
-          <button className="btn btn-primary">Add</button>
+          <button className="tb-btn">View</button>
+          <button className="tb-btn">Download</button>
+          <button className="tb-add">Add</button>
         </div>
 
         <div className={styles.tablesContainer}>
           <div className={styles.listPane}>
             <h3>Incident Reports</h3>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>CTR#</th>
-                  <th>User</th>
-                  <th>Name</th>
-                  <th>Supervisor</th>
-                  <th>Project</th>
-                  <th>Email</th>
-                </tr>
-              </thead>
-              <tbody>
-                {trackerData.map(row => (
-                  <tr
-                    key={row.id}
-                    className={selectedRow?.id === row.id ? styles.selectedRow : ''}
-                    onClick={() => setSelectedRow(row)}
-                  >
-                    <td>{row.ctr}</td>
-                    <td className={styles.avatar}>{row.user}</td>
-                    <td>{row.name}</td>
-                    <td>{row.supervisor}</td>
-                    <td>{row.project}</td>
-                    <td>{row.email}</td>
+            <div className={styles.tableWrap}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>CTR#</th>
+                    <th>User</th>
+                    <th>Name</th>
+                    <th>Supervisor</th>
+                    <th>Project</th>
+                    <th>Email</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {trackerData.map(row => (
+                    <tr
+                      key={row.id}
+                      className={selectedRow?.id === row.id ? styles.selectedRow : ''}
+                      onClick={() => setSelectedRow(row)}
+                    >
+                      <td>{row.ctr}</td>
+                      <td className={styles.avatar}>{row.user}</td>
+                      <td>{row.name}</td>
+                      <td>{row.supervisor}</td>
+                      <td>{row.project}</td>
+                      <td>{row.email}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           {selectedRow && (
@@ -105,8 +107,8 @@ export function IRTracker() {
                 </div>
 
                 <div className={styles.actions}>
-                  <button className="btn btn-secondary">Back</button>
-                  <button className="btn btn-primary">Save</button>
+                  <button className="btn-ghost">Back</button>
+                  <button className="btn-teal">Save</button>
                 </div>
               </div>
             </div>

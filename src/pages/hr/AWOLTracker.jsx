@@ -23,9 +23,9 @@ export function AWOLTracker() {
             onChange={(e) => setSearch(e.target.value)}
             className={styles.searchInput}
           />
-          <button className="btn btn-secondary">View</button>
-          <button className="btn btn-secondary">Download</button>
-          <button className="btn btn-primary">Add</button>
+          <button className="tb-btn">View</button>
+          <button className="tb-btn">Download</button>
+          <button className="tb-add">Add</button>
         </div>
 
         <div className={styles.tableContainer}>
@@ -111,8 +111,8 @@ export function AWOLTracker() {
               </div>
 
               <div className={styles.actions}>
-                <button className="btn btn-secondary">Back</button>
-                <button className="btn btn-primary">Save</button>
+                <button className="btn-ghost">Back</button>
+                <button className="btn-teal">Save</button>
               </div>
             </div>
           </div>

@@ -178,8 +178,8 @@ export function NTEFiling() {
               <p><strong>HR Head Review Required</strong></p>
               <p>HR Head Name: ________________</p>
               <div className={styles.approvalActions}>
-                <button className="btn btn-danger">Revert</button>
-                <button className="btn btn-success">Approve</button>
+                <button className="btn-ghost">Revert</button>
+                <button className="btn-success">Approve</button>
               </div>
             </div>
           </div>
@@ -200,7 +200,7 @@ export function NTEFiling() {
               <p>To: {formData.toEmail}</p>
               <p>Subject: Notice to Explain - Employee Discipline</p>
             </div>
-            <button className="btn btn-primary">Send Email to Manager</button>
+            <button className="btn-teal">Send Email to Manager</button>
           </div>
         );
 
@@ -231,18 +231,18 @@ export function NTEFiling() {
 
           <div className={styles.actions}>
             <button
-              className="btn btn-secondary"
+              className="btn-ghost"
               onClick={() => setCurrentStep(Math.max(0, currentStep - 1))}
               disabled={currentStep === 0}
             >
               Back
             </button>
-            <button className="btn btn-secondary">Save as Draft</button>
+            <button className="btn-amber">Save as Draft</button>
             {currentStep === STEPS.length - 1 ? (
-              <button className="btn btn-primary">Submit</button>
+              <button className="btn-teal">Submit</button>
             ) : (
               <button
-                className="btn btn-primary"
+                className="btn-teal"
                 onClick={() => setCurrentStep(Math.min(STEPS.length - 1, currentStep + 1))}
               >
                 Next
